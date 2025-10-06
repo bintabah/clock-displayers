@@ -1,4 +1,4 @@
-package main.java.aoc;
+package aoc;
 
 public class Clock {
     public static void main(String[] args) {

@@ -1,6 +1,7 @@
 services:
   maven:
     image: maven:3.9.9-eclipse-temurin-23
+    container_name: maven-aoc
     working_dir: /app
     volumes:
       - ./:/app
@@ -11,10 +12,5 @@ services:
     build: .
     ports:
       - "8080:8080"
-    # Debug JDWP (optionnel)
-    # environment:
-    #   - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
-    # ports:
-    #   - "5005:5005"
 volumes:
   maven_cache:

@@ -16,7 +16,6 @@
   </properties>
 
   <dependencies>
-    <!-- Tests unitaires JUnit 5 -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
@@ -27,7 +26,6 @@
 
   <build>
     <plugins>
-      <!-- Jar exécutable (si tu as un main, ex: Clock.main) -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
@@ -35,13 +33,12 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>main.java.aoc.Clock</mainClass>
+              <mainClass>aoc.Clock</mainClass>
             </manifest>
           </archive>
         </configuration>
       </plugin>
 
-      <!-- Surefire pour JUnit 5 -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
