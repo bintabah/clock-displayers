@@ -1,4 +1,33 @@
 package fr.istic.aoc.clock.interfaces;
 
+/**
+ * Interface représentant un capteur dans le pattern Observer.
+ */
 public interface Capteur {
+
+    /**
+     * Attache un observateur au capteur. 
+     * 
+     * @param observerDeCapteur l'observateur à attacher
+     */
+    public void attach(ObserverDeCapteur observerDeCapteur);
+    
+    /**
+     * Détache un observateur du capteur.   
+     * 
+     * @param observerDeCapteur l'observateur à détacher
+     */
+    public void detach(ObserverDeCapteur observerDeCapteur);
+    
+    /**
+     * Récupère la valeur actuelle lue par le capteur.
+     * 
+     * @return la valeur actuelle lue par le capteur
+     */
+    public Integer getValue();
+    
+    /**
+     * Effectue un tick du capteur.
+     */
+    public void tick();
 }
