@@ -1,4 +1,4 @@
-package fr.istic.aoc.clock;
+package fr.istic.aoc.clock.interfaces;
 
 public interface CapteurAsync {
     
