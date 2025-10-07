@@ -1,4 +1,4 @@
 package aoc;
-public class CapteurImpl {
+public class CapteurImpl implements Capteur {
     
 }

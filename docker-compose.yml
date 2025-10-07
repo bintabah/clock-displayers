@@ -1,16 +1,11 @@
 services:
-  maven:
-    image: maven:3.9.9-eclipse-temurin-23
-    container_name: maven-aoc
-    working_dir: /app
-    volumes:
-      - ./:/app
-      - maven_cache:/root/.m2
-    command: mvn -v
-
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
     ports:
       - "8080:8080"
-volumes:
-  maven_cache:
+
