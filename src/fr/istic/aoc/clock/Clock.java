@@ -1,4 +1,4 @@
-package aoc;
+package fr.istic.aoc.clock;
 
 public class Clock {
     public static void main(String[] args) {
