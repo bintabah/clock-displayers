@@ -1,0 +1,14 @@
+package fr.istic.aoc.clock.interfaces;
+
+public interface AlgoDiffusion {
+
+    /**
+     * Configure les ressources ou paramètres nécessaires avant l'exécution.
+     */
+    void configure();
+
+    /**
+     * Démarre le processus de diffusion des mises à jour.
+     */
+    void execute();
+}
