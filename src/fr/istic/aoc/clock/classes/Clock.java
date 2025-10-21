@@ -10,18 +10,9 @@ public class Clock {
 
         this.capteur = capteur;
     }
+
     public void start(){
         this.capteur.tick();
-    }
-
-
-
-    public Clock () {
-
-    }
-    
-    public void start() {
-
     }
 
     public void stop() {
