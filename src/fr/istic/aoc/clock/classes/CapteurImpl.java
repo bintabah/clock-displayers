@@ -1,20 +1,26 @@
 package fr.istic.aoc.clock.classes;
 
+import java.util.List;
+
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
 public class CapteurImpl implements Capteur {
 
+    private Integer v;
     private AlgoDiffusion algo;
+    private List<ObserverDeCapteur> observersDeCapteurs;
 
     /**
      * Constructeur d'un capteur
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo) {
+    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteur> observersDeCapteurs) {
         this.algo = algo;
+        this.observersDeCapteurs = observersDeCapteurs;
+        this.v = 0 ;
     }
 
     /**
@@ -24,6 +30,7 @@ public class CapteurImpl implements Capteur {
      */
     public void attach(ObserverDeCapteur observerDeCapteur) {
 
+        this.observersDeCapteurs.add(observerDeCapteur);
     }
     
     /**
@@ -32,6 +39,8 @@ public class CapteurImpl implements Capteur {
      * @param observerDeCapteur l'observateur à détacher
      */
     public void detach(ObserverDeCapteur observerDeCapteur) {
+
+        this.observersDeCapteurs.remove(observerDeCapteur);
 
     }
     
@@ -42,13 +51,22 @@ public class CapteurImpl implements Capteur {
      */
     public Integer getValue() {
         
-        return 0;
+        return this.v;
+    }
+
+    private void notifyObservers(){
+
+        for (ObserverDeCapteur observerDeCapteur:observersDeCapteurs){
+            observerDeCapteur.update(this);
+        }
     }
     
     /**
      * Effectue un tick du capteur.
      */
     public void tick() {
-
+        v++;
+        //this.algo.execute();
+        this.notifyObservers();
     }
 }
