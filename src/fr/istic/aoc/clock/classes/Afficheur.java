@@ -1,12 +1,16 @@
 package fr.istic.aoc.clock.classes;
 
+import java.util.logging.Logger;
+
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
 public class Afficheur implements ObserverDeCapteur {
-    
 
-    public Afficheur(){}
+
+    public Afficheur(){
+       //
+    }
 
     /**
      * Méthode appelée lorsque le capteur notifie une mise à jour.
@@ -15,6 +19,6 @@ public class Afficheur implements ObserverDeCapteur {
      */
     @Override
     public void update(Capteur capteur){
-        System.out.println("la valeur de l'afficheur est: "+capteur.getValue());
+        Logger.getGlobal().info("Afficheur: La nouvelle valeur du capteur est " + capteur.getValue());
     }
 }
