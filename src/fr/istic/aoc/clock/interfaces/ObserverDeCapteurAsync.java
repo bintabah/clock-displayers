@@ -13,5 +13,5 @@ public interface ObserverDeCapteurAsync {
      * 
      * @return un Future contenant l'Update résultant
      */
-    public Future<Update> update();
+    public Future<Integer> update(Capteur capteur);
 }

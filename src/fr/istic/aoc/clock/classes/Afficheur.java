@@ -15,6 +15,8 @@ public class Afficheur implements ObserverDeCapteur {
      */
     @Override
     public void update(Capteur capteur){
+        // le getvalue qui sera executé ici sera celui du proxy: ici est la phase 1 de getvalue()
         System.out.println("la valeur de l'afficheur est: "+capteur.getValue());
+        //Ici sera fait le get sur l'objet Future.
     }
 }
