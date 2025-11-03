@@ -1,6 +1,8 @@
 package fr.istic.aoc.clock.classes;
 
 import java.util.List;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
@@ -11,7 +13,7 @@ public class CapteurImpl implements Capteur {
     private Integer v;
     private AlgoDiffusion algo;
     private List<ObserverDeCapteur> observersDeCapteurs;
-
+    private final Lock lock = new ReentrantLock();
     /**
      * Constructeur d'un capteur
      * 
@@ -21,6 +23,10 @@ public class CapteurImpl implements Capteur {
         this.algo = algo;
         this.observersDeCapteurs = observersDeCapteurs;
         this.v = 0 ;
+    }
+
+    public List<ObserverDeCapteur> getObserverDeCapteurs(){
+        return this.observersDeCapteurs;
     }
 
     /**
@@ -68,5 +74,13 @@ public class CapteurImpl implements Capteur {
         v++;
         //this.algo.execute();
         this.notifyObservers();
+    }
+
+    public void lock(){
+        this.lock.lock();
+    }
+
+    public void unlock(){
+        this.lock.unlock();
     }
 }
