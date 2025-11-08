@@ -1,6 +1,8 @@
 package fr.istic.aoc.clock.classes;
 
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
@@ -39,7 +41,17 @@ public class Canal implements ObserverDeCapteur, Capteur {
 
     @Override
     public Integer getValue() {
-        return 0;
+        int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
+        
+        Future<Integer> future = scheduler.schedule(() -> {
+            return capteur.getValue();
+        }, latence, TimeUnit.MILLISECONDS);
+        
+        try {
+            return future.get();
+        } catch (InterruptedException | ExecutionException e) {
+            throw new RuntimeException(e);
+        }
     }
     
     /**
