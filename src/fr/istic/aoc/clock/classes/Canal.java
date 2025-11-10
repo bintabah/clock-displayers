@@ -23,35 +23,27 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     //private Random random;
     /// Est ce que on attribue à chaque canal son nombre de Thread? Pour qu'il puisse executer les update dans des thread différents
     private final ScheduledExecutorService scheduler;
-    private Future<Integer> future;// TO DELETE
 
     public Canal (ObserverDeCapteur observerDeCapteur, Capteur capteur){
-
         this.observerDeCapteur = observerDeCapteur;
         this.capteur = capteur;
         this.scheduler = Executors.newScheduledThreadPool(5);
     }
     @Override
-    public Future<Integer> update(){
-
-        Callable<Integer> update = new Update(this);
-
+    public Future<Integer> update(CapteurAsync capteur){
+        Callable<Integer> update = new Update(observerDeCapteur, capteur);
         int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
-         
-        // Future<Integer> future = scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
-        future = scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
-
-
+        Future<Integer> future = scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
         return future;
     }
 
     @Override
-    public Future<Integer> getValue(ObserverDeCapteur afficheur) {
+    public Future<Integer> getValue() {
+        Callable<Integer> getValue = new GetValue(this.capteur);
+        int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
+        Future<Integer> future = scheduler.schedule(getValue, latence, TimeUnit.MILLISECONDS);
         return future;
-        // FALSE
     }
-
-
     
     /**
      * Effectue un tick du capteur.

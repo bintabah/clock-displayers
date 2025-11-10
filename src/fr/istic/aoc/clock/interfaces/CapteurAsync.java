@@ -13,5 +13,5 @@ public interface CapteurAsync {
      * 
      * @return un Future contenant la valeur lue par le capteur
      */
-    public Future<GetValue> getValue();
+    public Future<Integer> getValue();
 }

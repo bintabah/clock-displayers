@@ -7,6 +7,6 @@ public interface ObserverDeCapteur {
      * 
      * @param capteur le capteur qui notifie la mise à jour
      */
-    void update(Capteur capteur);
+    void update(CapteurAsync capteur);
 }
 

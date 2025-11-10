@@ -2,22 +2,22 @@ package fr.istic.aoc.clock.classes;
 
 import java.util.concurrent.Callable;
 
+import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
 public class Update implements Callable<Integer>{
 
-    private Canal canal;
     private ObserverDeCapteur afficheur;
+    private CapteurAsync capteur;
 
-    public Update(Canal canal, ObserverDeCapteur afficheur){
-        this.canal = canal;
+    public Update(ObserverDeCapteur afficheur, CapteurAsync capteur){
         this.afficheur = afficheur;
+        this.capteur = capteur;
     }
 
     @Override
     public Integer call() throws Exception{
-        this.canal.getValue(afficheur);
+        this.afficheur.update(capteur);
         return 0;
     }
-    
 }

@@ -55,7 +55,6 @@ public class CapteurImpl implements Capteur {
     }
 
     private void notifyObservers(){
-
         for (ObserverDeCapteur observerDeCapteur:observersDeCapteurs){
             observerDeCapteur.update(this);
         }
