@@ -4,22 +4,22 @@ import java.util.List;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
-import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
+import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class CapteurImpl implements Capteur {
 
     private Integer v;
-    private AlgoDiffusion algo;
-    private List<ObserverDeCapteur> observersDeCapteurs;
+    // private AlgoDiffusion algo; // after
+    private List<ObserverDeCapteurAsync> observersDeCapteur;
 
     /**
      * Constructeur d'un capteur
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteur> observersDeCapteurs) {
-        this.algo = algo;
-        this.observersDeCapteurs = observersDeCapteurs;
+    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteurAsync> observersDeCapteur) {
+        // this.algo = algo;
+        this.observersDeCapteur = observersDeCapteur;
         this.v = 0 ;
     }
 
@@ -28,9 +28,9 @@ public class CapteurImpl implements Capteur {
      * 
      * @param observerDeCapteur l'observateur à attacher
      */
-    public void attach(ObserverDeCapteur observerDeCapteur) {
-
-        this.observersDeCapteurs.add(observerDeCapteur);
+    @Override
+    public void attach(ObserverDeCapteurAsync observerDeCapteur) {
+        this.observersDeCapteur.add(observerDeCapteur);
     }
     
     /**
@@ -38,10 +38,9 @@ public class CapteurImpl implements Capteur {
      * 
      * @param observerDeCapteur l'observateur à détacher
      */
-    public void detach(ObserverDeCapteur observerDeCapteur) {
-
-        this.observersDeCapteurs.remove(observerDeCapteur);
-
+    @Override
+    public void detach(ObserverDeCapteurAsync observerDeCapteur) {
+        this.observersDeCapteur.remove(observerDeCapteur);
     }
     
     /**
@@ -50,15 +49,14 @@ public class CapteurImpl implements Capteur {
      * @return la valeur actuelle lue par le capteur
      */
     public Integer getValue() {
-        
         return this.v;
     }
 
-    private void notifyObservers(){
-        for (ObserverDeCapteur observerDeCapteur:observersDeCapteurs){
-            observerDeCapteur.update(this);
-        }
-    }
+    // private void notifyObservers(){
+    //     for (ObserverDeCapteurAsync observerDeCapteur:this.observersDeCapteur) {
+    //         observerDeCapteur.update(canal);
+    //     }
+    // }
     
     /**
      * Effectue un tick du capteur.
@@ -66,6 +64,6 @@ public class CapteurImpl implements Capteur {
     public void tick() {
         v++;
         //this.algo.execute();
-        this.notifyObservers();
+        // this.notifyObservers();
     }
 }

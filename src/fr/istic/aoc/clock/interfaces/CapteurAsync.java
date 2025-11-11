@@ -1,7 +1,6 @@
 package fr.istic.aoc.clock.interfaces;
 
 import java.util.concurrent.Future;
-import fr.istic.aoc.clock.classes.GetValue;
 
 /**
  * Interface pour un capteur asynchrone.

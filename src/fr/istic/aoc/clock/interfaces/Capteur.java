@@ -10,14 +10,14 @@ public interface Capteur {
      * 
      * @param observerDeCapteur l'observateur à attacher
      */
-    public void attach(ObserverDeCapteur observerDeCapteur);
+    public void attach(ObserverDeCapteurAsync observerDeCapteur);
     
     /**
      * Détache un observateur du capteur.   
      * 
      * @param observerDeCapteur l'observateur à détacher
      */
-    public void detach(ObserverDeCapteur observerDeCapteur);
+    public void detach(ObserverDeCapteurAsync observerDeCapteur);
     
     /**
      * Récupère la valeur actuelle lue par le capteur.
