@@ -17,7 +17,7 @@ public class Update implements Callable<Integer> {
 
     @Override
     public Integer call() throws Exception{
-        this.afficheur.update(capteur);
+        this.afficheur.update(this.capteur);
         return 0;
     }
 }

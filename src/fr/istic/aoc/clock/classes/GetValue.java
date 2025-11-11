@@ -7,7 +7,7 @@ public class GetValue implements Callable<Integer> {
 
     private Capteur capteur;
 
-    public GetValue(Capteur capteur){
+    public GetValue(Capteur capteur) {
         this.capteur = capteur;
     }
 

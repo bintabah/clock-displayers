@@ -52,11 +52,11 @@ public class CapteurImpl implements Capteur {
         return this.v;
     }
 
-    // private void notifyObservers(){
-    //     for (ObserverDeCapteurAsync observerDeCapteur:this.observersDeCapteur) {
-    //         observerDeCapteur.update(canal);
-    //     }
-    // }
+    private void notifyObservers(){
+        for (ObserverDeCapteurAsync observerDeCapteur:this.observersDeCapteur) {
+            observerDeCapteur.update();
+        }
+    }
     
     /**
      * Effectue un tick du capteur.
@@ -64,6 +64,6 @@ public class CapteurImpl implements Capteur {
     public void tick() {
         v++;
         //this.algo.execute();
-        // this.notifyObservers();
+        this.notifyObservers();
     }
 }
