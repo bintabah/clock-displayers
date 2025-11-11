@@ -28,4 +28,8 @@ public class Afficheur implements ObserverDeCapteur {
             e.printStackTrace();
         }
     }
+
+    public CapteurAsync getCapteurAsync() {
+        return this.capteur;
+    }
 }

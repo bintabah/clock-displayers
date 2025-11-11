@@ -4,6 +4,7 @@ import java.util.List;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
+import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class CapteurImpl implements Capteur {
@@ -55,6 +56,7 @@ public class CapteurImpl implements Capteur {
     private void notifyObservers(){
         for (ObserverDeCapteurAsync observerDeCapteur:this.observersDeCapteur) {
             observerDeCapteur.update();
+            // canal.update(canal);
         }
     }
     
