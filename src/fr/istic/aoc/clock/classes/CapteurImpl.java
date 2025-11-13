@@ -6,26 +6,26 @@ import java.util.concurrent.locks.ReentrantLock;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
-import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
+import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class CapteurImpl implements Capteur {
 
     private Integer v;
-    private AlgoDiffusion algo;
-    private List<ObserverDeCapteur> observersDeCapteurs;
+    // private AlgoDiffusion algo; // after
+    private List<ObserverDeCapteurAsync> observersDeCapteurs;
     private final Lock lock = new ReentrantLock();
     /**
      * Constructeur d'un capteur
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteur> observersDeCapteurs) {
-        this.algo = algo;
+    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteurAsync> observersDeCapteurs) {
+        // this.algo = algo;
         this.observersDeCapteurs = observersDeCapteurs;
         this.v = 0 ;
     }
 
-    public List<ObserverDeCapteur> getObserverDeCapteurs(){
+    public List<ObserverDeCapteurAsync> getObserverDeCapteurs(){
         return this.observersDeCapteurs;
     }
 
@@ -34,8 +34,8 @@ public class CapteurImpl implements Capteur {
      * 
      * @param observerDeCapteur l'observateur à attacher
      */
-    public void attach(ObserverDeCapteur observerDeCapteur) {
-
+    @Override
+    public void attach(ObserverDeCapteurAsync observerDeCapteur) {
         this.observersDeCapteurs.add(observerDeCapteur);
     }
     
@@ -44,26 +44,28 @@ public class CapteurImpl implements Capteur {
      * 
      * @param observerDeCapteur l'observateur à détacher
      */
-    public void detach(ObserverDeCapteur observerDeCapteur) {
-
+    @Override
+    public void detach(ObserverDeCapteurAsync observerDeCapteur) {
         this.observersDeCapteurs.remove(observerDeCapteur);
-
     }
     
     /**
      * Récupère la valeur actuelle lue par le capteur.
      * 
-     * @return la valeur actuelle lue par le capteur
+     * @return la valeur actuelle lue par le capteur-
      */
     public Integer getValue() {
-        
         return this.v;
     }
 
+    /**
+     * Notifie tous les observateurs d'une mise à jour.
+     * 
+     *  @return void
+     */
     private void notifyObservers(){
-
-        for (ObserverDeCapteur observerDeCapteur:observersDeCapteurs){
-            observerDeCapteur.update(this);
+        for (ObserverDeCapteurAsync observerDeCapteur: observersDeCapteurs) {
+            observerDeCapteur.update(observerDeCapteur.getObserverDeCapteur().getCapteurAsync());
         }
     }
     

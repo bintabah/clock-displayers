@@ -10,16 +10,16 @@ public interface Capteur {
     /**
      * Attache un observateur au capteur. 
      * 
-     * @param observerDeCapteur l'observateur à attacher
+     * @param ObserverDeCapteurAsync l'observateur à attacher
      */
-    public void attach(ObserverDeCapteur observerDeCapteur);
+    public void attach(ObserverDeCapteurAsync ObserverDeCapteurAsync);
     
     /**
      * Détache un observateur du capteur.   
      * 
-     * @param observerDeCapteur l'observateur à détacher
+     * @param ObserverDeCapteurAsync l'observateur à détacher
      */
-    public void detach(ObserverDeCapteur observerDeCapteur);
+    public void detach(ObserverDeCapteurAsync ObserverDeCapteurAsync);
     
     /**
      * Récupère la valeur actuelle lue par le capteur.
@@ -33,7 +33,7 @@ public interface Capteur {
      */
     public void tick();
 
-    public List<ObserverDeCapteur> getObserverDeCapteurs();
+    public List<ObserverDeCapteurAsync> getObserverDeCapteurs();
     public void lock();
     public void unlock();
 }

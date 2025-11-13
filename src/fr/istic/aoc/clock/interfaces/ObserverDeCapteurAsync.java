@@ -1,7 +1,6 @@
 package fr.istic.aoc.clock.interfaces;
 
 import java.util.concurrent.Future;
-import fr.istic.aoc.clock.classes.Update;
 
 /**
  * Interface pour un observateur asynchrone de capteur.
@@ -13,5 +12,11 @@ public interface ObserverDeCapteurAsync {
      * 
      * @return un Future contenant l'Update résultant
      */
-    public Future<Update> update();
+    public Future<Integer> update(CapteurAsync capteur);
+
+    /**
+     * 
+     * @return ObserverDeCapteur
+     */
+    ObserverDeCapteur getObserverDeCapteur();
 }
