@@ -4,23 +4,22 @@ import java.util.List;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
-import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class CapteurImpl implements Capteur {
 
     private Integer v;
     // private AlgoDiffusion algo; // after
-    private List<ObserverDeCapteurAsync> observersDeCapteur;
+    private List<ObserverDeCapteurAsync> observersDeCapteurs;
 
     /**
      * Constructeur d'un capteur
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteurAsync> observersDeCapteur) {
+    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteurAsync> observersDeCapteurs) {
         // this.algo = algo;
-        this.observersDeCapteur = observersDeCapteur;
+        this.observersDeCapteurs = observersDeCapteurs;
         this.v = 0 ;
     }
 
@@ -31,7 +30,7 @@ public class CapteurImpl implements Capteur {
      */
     @Override
     public void attach(ObserverDeCapteurAsync observerDeCapteur) {
-        this.observersDeCapteur.add(observerDeCapteur);
+        this.observersDeCapteurs.add(observerDeCapteur);
     }
     
     /**
@@ -41,21 +40,22 @@ public class CapteurImpl implements Capteur {
      */
     @Override
     public void detach(ObserverDeCapteurAsync observerDeCapteur) {
-        this.observersDeCapteur.remove(observerDeCapteur);
+        this.observersDeCapteurs.remove(observerDeCapteur);
     }
     
     /**
      * Récupère la valeur actuelle lue par le capteur.
      * 
-     * @return la valeur actuelle lue par le capteur
+     * @return la valeur actuelle lue par le capteur-
      */
     public Integer getValue() {
         return this.v;
     }
 
     private void notifyObservers(){
-        for (ObserverDeCapteurAsync observerDeCapteur:this.observersDeCapteur) {
-            observerDeCapteur.update();
+        for (ObserverDeCapteurAsync observerDeCapteur: observersDeCapteurs) {
+            observerDeCapteur.update(observerDeCapteur.getObserverDeCapteur().getCapteurAsync());
+
             // canal.update(canal);
         }
     }

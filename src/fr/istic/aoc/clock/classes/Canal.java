@@ -39,4 +39,12 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
         Future<Integer> future = scheduler.schedule(getValue, latence, TimeUnit.MILLISECONDS);
         return future;
     }
+
+    public ObserverDeCapteur getObserverDeCapteur(){
+        return this.observerDeCapteur;
+    }
+
+    public Capteur getCapteur(){
+        return this.capteur;
+    }
 }

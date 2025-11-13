@@ -20,4 +20,8 @@ public class Update implements Callable<Integer> {
         this.afficheur.update(this.capteur);
         return 0;
     }
+
+    public ObserverDeCapteur getObserverDeCapteur(){
+        return this.getObserverDeCapteur();
+    }
 }
