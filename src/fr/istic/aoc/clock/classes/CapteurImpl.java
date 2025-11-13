@@ -52,6 +52,11 @@ public class CapteurImpl implements Capteur {
         return this.v;
     }
 
+    /**
+     * Notifie tous les observateurs d'une mise à jour.
+     * 
+     *  @return void
+     */
     private void notifyObservers(){
         for (ObserverDeCapteurAsync observerDeCapteur: observersDeCapteurs) {
             observerDeCapteur.update(observerDeCapteur.getObserverDeCapteur().getCapteurAsync());
