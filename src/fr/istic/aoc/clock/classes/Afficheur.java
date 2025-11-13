@@ -1,6 +1,7 @@
 package fr.istic.aoc.clock.classes;
 
 import java.util.concurrent.ExecutionException;
+import java.util.logging.Logger;
 import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
@@ -20,7 +21,7 @@ public class Afficheur implements ObserverDeCapteur {
     @Override
     public void update(CapteurAsync capteur) { 
         try {
-            System.out.println("la valeur de l'afficheur est: " + this.capteur.getValue().get());
+            Logger.getGlobal().info("Afficheur: La nouvelle valeur du capteur est " + capteur.getValue().get());
         } catch (InterruptedException e) {
             e.printStackTrace();
         } catch (ExecutionException e) {
