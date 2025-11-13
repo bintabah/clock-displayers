@@ -1,13 +1,12 @@
 package fr.istic.aoc.clock.classes;
 
 import java.util.concurrent.ExecutionException;
-
 import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
 public class Afficheur implements ObserverDeCapteur {
  
-    private CapteurAsync capteur; // SON ROLE FINALEMENT ?
+    private CapteurAsync capteur;
 
     public Afficheur(CapteurAsync capteur){
         this.capteur = capteur;

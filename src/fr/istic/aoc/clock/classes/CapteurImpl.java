@@ -55,8 +55,6 @@ public class CapteurImpl implements Capteur {
     private void notifyObservers(){
         for (ObserverDeCapteurAsync observerDeCapteur: observersDeCapteurs) {
             observerDeCapteur.update(observerDeCapteur.getObserverDeCapteur().getCapteurAsync());
-
-            // canal.update(canal);
         }
     }
     
