@@ -8,9 +8,11 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 public class Afficheur implements ObserverDeCapteur {
  
     private CapteurAsync capteur;
+    private boolean hasRead;
 
     public Afficheur(CapteurAsync capteur){
         this.capteur = capteur;
+        this.hasRead = false;
     }
 
     /**
@@ -31,5 +33,15 @@ public class Afficheur implements ObserverDeCapteur {
 
     public CapteurAsync getCapteurAsync() {
         return this.capteur;
+    }
+
+    @Override
+    public boolean hasRead() {
+        return this.hasRead;
+    }
+
+    @Override
+    public void setRead(boolean value) {
+        this.hasRead = value;
     }
 }

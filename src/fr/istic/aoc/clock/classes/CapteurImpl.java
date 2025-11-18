@@ -13,7 +13,8 @@ public class CapteurImpl implements Capteur {
     private Integer v;
     // private AlgoDiffusion algo; // after
     private List<ObserverDeCapteurAsync> observersDeCapteurs;
-    private final Lock lock = new ReentrantLock();
+    private final Lock lock;
+
     /**
      * Constructeur d'un capteur
      * 
@@ -21,6 +22,7 @@ public class CapteurImpl implements Capteur {
      */
     public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteurAsync> observersDeCapteurs) {
         // this.algo = algo;
+        this.lock = new ReentrantLock();
         this.observersDeCapteurs = observersDeCapteurs;
         this.v = 0 ;
     }
@@ -78,11 +80,21 @@ public class CapteurImpl implements Capteur {
         this.notifyObservers();
     }
 
+    @Override
     public void lock(){
         this.lock.lock();
     }
 
+    @Override
     public void unlock(){
-        this.lock.unlock();
+        for (ObserverDeCapteurAsync observerDeCapteur: this.observersDeCapteurs) {
+            int counter = 0;
+            if (observerDeCapteur.getObserverDeCapteur().hasRead()) {
+                counter++;
+            }
+            if (counter == observersDeCapteurs.size()) {
+                this.lock.unlock();
+            }
+        }
     }
 }

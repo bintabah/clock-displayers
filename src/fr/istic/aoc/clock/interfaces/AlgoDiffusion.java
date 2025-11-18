@@ -11,4 +11,6 @@ public interface AlgoDiffusion {
      * Démarre le processus de diffusion des mises à jour.
      */
     void execute();
+
+    void valueRead(ObserverDeCapteurAsync afficheur);
 }

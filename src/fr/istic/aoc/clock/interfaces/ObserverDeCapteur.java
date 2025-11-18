@@ -10,5 +10,9 @@ public interface ObserverDeCapteur {
     void update(CapteurAsync capteur);
 
     CapteurAsync getCapteurAsync();
+
+    public boolean hasRead();
+
+    public void setRead(boolean value);
 }
 
