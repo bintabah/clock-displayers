@@ -1,6 +1,6 @@
 package fr.istic.aoc.clock.interfaces;
 
-import java.util.List;
+import java.util.Set;
 
 /**
  * Interface représentant un capteur dans le pattern Observer.
@@ -26,14 +26,14 @@ public interface Capteur {
      * 
      * @return la valeur actuelle lue par le capteur
      */
-    public Integer getValue();
+    public Integer getValue(ObserverDeCapteurAsync afficheur);
     
     /**
      * Effectue un tick du capteur.
      */
     public void tick();
 
-    public List<ObserverDeCapteurAsync> getObserverDeCapteurs();
+    public Set<ObserverDeCapteurAsync> getObserverDeCapteurs();
     public void lock();
     public void unlock();
 }

@@ -1,12 +1,13 @@
 package fr.istic.aoc.clock.classes;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 public class DiffusionAtomique implements AlgoDiffusion {
-
     private Capteur capteur;
+    private Set<ObserverDeCapteurAsync> afficheurs;
 
     public DiffusionAtomique() {
         //
@@ -19,20 +20,19 @@ public class DiffusionAtomique implements AlgoDiffusion {
 
     @Override
     public void execute() {
-        List<ObserverDeCapteurAsync> afficheurs = this.capteur.getObserverDeCapteurs();
         this.capteur.lock();
+        this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
         
         for (ObserverDeCapteurAsync afficheur: afficheurs) {
             afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
-            this.valueRead(afficheur);
-            // à modifier après car update retournera un future vue que la liste des observers sont les cannaux
         }
-
-        this.capteur.unlock();
     }
 
     @Override
     public void valueRead(ObserverDeCapteurAsync afficheur) {
-        afficheur.getObserverDeCapteur().setRead(true);
+        this.afficheurs.remove(afficheur);
+        if (this.afficheurs.isEmpty()) {
+            this.capteur.unlock();
+        }
     }
 }
