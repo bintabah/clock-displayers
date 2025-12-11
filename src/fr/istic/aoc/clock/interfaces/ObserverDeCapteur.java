@@ -11,4 +11,3 @@ public interface ObserverDeCapteur {
 
     CapteurAsync getCapteurAsync();
 }
-

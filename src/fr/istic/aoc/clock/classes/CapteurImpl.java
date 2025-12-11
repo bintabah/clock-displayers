@@ -1,26 +1,33 @@
 package fr.istic.aoc.clock.classes;
 
-import java.util.List;
+import java.util.Set;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class CapteurImpl implements Capteur {
-
     private Integer v;
-    // private AlgoDiffusion algo; // after
-    private List<ObserverDeCapteurAsync> observersDeCapteurs;
+    private AlgoDiffusion algo;
+    private Set<ObserverDeCapteurAsync> observersDeCapteurs;
+    private final Lock lock;
 
     /**
      * Constructeur d'un capteur
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo, List<ObserverDeCapteurAsync> observersDeCapteurs) {
-        // this.algo = algo;
+    public CapteurImpl(AlgoDiffusion algo, Set<ObserverDeCapteurAsync> observersDeCapteurs) {
+        this.algo = algo;
+        this.lock = new ReentrantLock();
         this.observersDeCapteurs = observersDeCapteurs;
         this.v = 0 ;
+    }
+
+    public Set<ObserverDeCapteurAsync> getObserverDeCapteurs(){
+        return this.observersDeCapteurs;
     }
 
     /**
@@ -48,19 +55,9 @@ public class CapteurImpl implements Capteur {
      * 
      * @return la valeur actuelle lue par le capteur-
      */
-    public Integer getValue() {
+    public Integer getValue(ObserverDeCapteurAsync afficheur) {
+        this.algo.valueRead(afficheur);
         return this.v;
-    }
-
-    /**
-     * Notifie tous les observateurs d'une mise à jour.
-     * 
-     *  @return void
-     */
-    private void notifyObservers(){
-        for (ObserverDeCapteurAsync observerDeCapteur: observersDeCapteurs) {
-            observerDeCapteur.update(observerDeCapteur.getObserverDeCapteur().getCapteurAsync());
-        }
     }
     
     /**
@@ -68,7 +65,16 @@ public class CapteurImpl implements Capteur {
      */
     public void tick() {
         v++;
-        //this.algo.execute();
-        this.notifyObservers();
+        this.algo.execute();
+    }
+
+    @Override
+    public void lock(){
+        this.lock.lock();
+    }
+
+    @Override
+    public void unlock(){
+        this.lock.unlock();
     }
 }

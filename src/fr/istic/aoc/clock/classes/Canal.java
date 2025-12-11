@@ -20,7 +20,7 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     public Canal (ObserverDeCapteur observerDeCapteur, Capteur capteur){
         this.observerDeCapteur = observerDeCapteur;
         this.capteur = capteur;
-        this.scheduler = Executors.newScheduledThreadPool(5);
+        this.scheduler = Executors.newScheduledThreadPool(10);
     }
     
     @Override
@@ -33,7 +33,7 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
 
     @Override
     public Future<Integer> getValue() {
-        Callable<Integer> getValue = new GetValue(this.capteur);
+        Callable<Integer> getValue = new GetValue(this.capteur, this);
         int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
         Future<Integer> future = scheduler.schedule(getValue, latence, TimeUnit.MILLISECONDS);
         return future;
