@@ -29,7 +29,7 @@ public class DiffusionAtomique implements AlgoDiffusion {
     }
 
     @Override
-    public void valueRead(ObserverDeCapteurAsync afficheur) {
+    public void valueRead(ObserverDeCapteurAsync afficheur) { // penser à rajouter un contrôle sur la liste avant le remove pour éviter les NPE
         this.afficheurs.remove(afficheur);
         if (this.afficheurs.isEmpty()) {
             this.capteur.unlock();
