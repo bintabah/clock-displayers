@@ -13,4 +13,12 @@ public interface AlgoDiffusion {
     void execute();
 
     void valueRead(ObserverDeCapteurAsync afficheur);
+
+    /**
+     * Retourne la valeur que l'observateur doit lire.
+     * Délégation : atomique retourne v, séquentielle retourne valueCopy.
+     * 
+     * @return la valeur à lire selon la stratégie
+     */
+    Integer getValue();
 }

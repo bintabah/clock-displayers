@@ -31,6 +31,16 @@ public class CapteurImpl implements Capteur {
     }
 
     /**
+     * Récupère la valeur actuelle du capteur sans side-effect.
+     * 
+     * @return la valeur actuelle
+     */
+    @Override
+    public Integer getValue() {
+        return this.v;
+    }
+
+    /**
      * Attache un observateur au capteur. 
      * 
      * @param observerDeCapteur l'observateur à attacher
@@ -52,12 +62,14 @@ public class CapteurImpl implements Capteur {
     
     /**
      * Récupère la valeur actuelle lue par le capteur.
+     * Délègue à la stratégie le choix de la valeur à retourner.
      * 
-     * @return la valeur actuelle lue par le capteur-
+     * @param afficheur l'observateur qui lit la valeur
+     * @return la valeur déterminée par la stratégie
      */
     public Integer getValue(ObserverDeCapteurAsync afficheur) {
         this.algo.valueRead(afficheur);
-        return this.v;
+        return this.algo.getValue();
     }
     
     /**

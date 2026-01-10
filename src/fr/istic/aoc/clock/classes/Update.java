@@ -5,7 +5,7 @@ import java.util.concurrent.Callable;
 import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
-public class Update implements Callable<Integer> {
+public class Update implements Callable<Void> {
 
     private ObserverDeCapteur afficheur;
     private CapteurAsync capteur;
@@ -16,12 +16,8 @@ public class Update implements Callable<Integer> {
     }
 
     @Override
-    public Integer call() throws Exception{
+    public Void call() throws Exception {
         this.afficheur.update(this.capteur);
-        return 0;
-    }
-
-    public ObserverDeCapteur getObserverDeCapteur(){
-        return this.getObserverDeCapteur();
+        return null;
     }
 }

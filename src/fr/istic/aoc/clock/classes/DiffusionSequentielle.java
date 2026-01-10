@@ -10,31 +10,39 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 public class DiffusionSequentielle implements AlgoDiffusion {
     private Capteur capteur;
     private Set<ObserverDeCapteurAsync> afficheurs;
+    private Integer valueCopy;
 
     public DiffusionSequentielle() {
         //
     }
     
     @Override
-    public void configure(Capteur capteur) {
+    public synchronized void configure(Capteur capteur) {
         this.capteur = capteur;
+        this.valueCopy = capteur.getValue();
     }
 
     @Override
-    public void execute() {
-        this.capteur.lock();
-        this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
-        
-        for (ObserverDeCapteurAsync afficheur: afficheurs) {
-            afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
+    public synchronized void execute() {
+        if (this.afficheurs == null || this.afficheurs.isEmpty()) {
+            this.valueCopy = this.capteur.getValue();
+            this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
+            
+            for (ObserverDeCapteurAsync afficheur: afficheurs) {
+                afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
+            }
         }
     }
 
     @Override
-    public void valueRead(ObserverDeCapteurAsync afficheur) {
-        this.afficheurs.remove(afficheur);
-        if (this.afficheurs.isEmpty()) {
-            this.capteur.unlock();
+    public synchronized void valueRead(ObserverDeCapteurAsync afficheur) {
+        if (this.afficheurs != null) {
+            this.afficheurs.remove(afficheur);
         }
+    }
+
+    @Override
+    public synchronized Integer getValue() {
+        return this.valueCopy;
     }
 }

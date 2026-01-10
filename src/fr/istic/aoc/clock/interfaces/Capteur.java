@@ -8,6 +8,13 @@ import java.util.Set;
 public interface Capteur {
 
     /**
+     * Récupère la valeur actuelle du capteur sans side-effect.
+     * 
+     * @return la valeur actuelle
+     */
+    public Integer getValue();
+
+    /**
      * Attache un observateur au capteur. 
      * 
      * @param ObserverDeCapteurAsync l'observateur à attacher
