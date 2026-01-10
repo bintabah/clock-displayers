@@ -2,6 +2,8 @@ package fr.istic.aoc.clock.classes;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
@@ -11,38 +13,53 @@ public class DiffusionSequentielle implements AlgoDiffusion {
     private Capteur capteur;
     private Set<ObserverDeCapteurAsync> afficheurs;
     private Integer valueCopy;
+    private final Lock lock;
 
     public DiffusionSequentielle() {
-        //
+        this.lock = new ReentrantLock();
     }
     
     @Override
-    public synchronized void configure(Capteur capteur) {
+    public void configure(Capteur capteur) {
         this.capteur = capteur;
-        this.valueCopy = capteur.getValue();
     }
 
     @Override
-    public synchronized void execute() {
-        if (this.afficheurs == null || this.afficheurs.isEmpty()) {
-            this.valueCopy = this.capteur.getValue();
-            this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
-            
-            for (ObserverDeCapteurAsync afficheur: afficheurs) {
-                afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
+    public void execute() {
+        lock.lock();
+        try {
+            if (this.afficheurs == null || this.afficheurs.isEmpty()) {
+                this.valueCopy = this.capteur.getValue();
+                this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
+
+                for (ObserverDeCapteurAsync afficheur: afficheurs) {
+                    afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
+                }
             }
+        } finally {
+            lock.unlock();
         }
     }
 
     @Override
-    public synchronized void valueRead(ObserverDeCapteurAsync afficheur) {
-        if (this.afficheurs != null) {
-            this.afficheurs.remove(afficheur);
+    public void valueRead(ObserverDeCapteurAsync afficheur) {
+        lock.lock();
+        try {
+            if (this.afficheurs != null) {
+                this.afficheurs.remove(afficheur);
+            }
+        } finally {
+            lock.unlock();
         }
     }
 
     @Override
-    public synchronized Integer getValue() {
-        return this.valueCopy;
+    public Integer getValue() {
+        lock.lock();
+        try {
+            return this.valueCopy;
+        } finally {
+            lock.unlock();
+        }
     }
 }
