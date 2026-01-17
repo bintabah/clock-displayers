@@ -1,5 +1,6 @@
 package fr.istic.aoc.clock.classes;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -27,7 +28,7 @@ public class CapteurImpl implements Capteur {
     }
 
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs(){
-        return this.observersDeCapteurs;
+        return new HashSet<>(this.observersDeCapteurs);
     }
 
     /**

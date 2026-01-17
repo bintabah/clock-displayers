@@ -26,6 +26,9 @@ public class DiffusionSequentielle implements AlgoDiffusion {
 
     @Override
     public void execute() {
+        if (this.capteur == null) {
+            throw new IllegalStateException("DiffusionSequentielle not configured");
+        }
         lock.lock();
         try {
             if (this.afficheurs == null || this.afficheurs.isEmpty()) {
