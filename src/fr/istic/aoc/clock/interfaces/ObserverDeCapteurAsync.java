@@ -18,5 +18,7 @@ public interface ObserverDeCapteurAsync {
      * 
      * @return ObserverDeCapteur
      */
-    ObserverDeCapteur getObserverDeCapteur();
+    public ObserverDeCapteur getObserverDeCapteur();
+
+    public void shutdown();
 }
