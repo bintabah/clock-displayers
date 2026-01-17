@@ -20,10 +20,10 @@ public class CapteurImpl implements Capteur {
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo, Set<ObserverDeCapteurAsync> observersDeCapteurs) {
+    public CapteurImpl(AlgoDiffusion algo) {
         this.algo = algo;
         this.lock = new ReentrantLock();
-        this.observersDeCapteurs = observersDeCapteurs;
+        this.observersDeCapteurs = new HashSet<>();
         this.v = 0 ;
     }
 

@@ -8,7 +8,6 @@ public class Clock {
     private Capteur capteur;
 
     public Clock(Capteur capteur){
-
         this.capteur = capteur;
     }
 

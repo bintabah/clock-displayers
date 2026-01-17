@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.HashSet;
 import java.util.Set;
 
 import fr.istic.aoc.clock.classes.Afficheur;
@@ -18,6 +17,7 @@ import fr.istic.aoc.clock.classes.DiffusionAtomique;
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
+import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 /**
  * ClockTest class
@@ -25,7 +25,7 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
  */
 public class ClockTest {
     private Set<ObserverDeCapteur> observers;
-    private Set<Canal> canaux;
+    private Set<ObserverDeCapteurAsync> canaux;
     private Capteur capteur;
     private AlgoDiffusion algo;
     private Clock clock;
@@ -34,16 +34,17 @@ public class ClockTest {
     void setUp() {
         algo = new DiffusionAtomique();
         capteur = new CapteurImpl(algo);
-        clock = new Clock();
+        clock = new Clock(capteur);
 
-        observers = new HashSet<>();
-        canaux = new HashSet<>();
         for (int i = 0; i < 4; i++) {
-            observers.add(new Afficheur());
-            canaux.add(new Canal());
+            ObserverDeCapteur a = new Afficheur();
+            ObserverDeCapteurAsync c = new Canal(a, capteur);
+            capteur.attach(c);
+            observers.add(a);
+            canaux.add(c);
         }
 
-        algo.configure();
+        algo.configure(capteur);
 
         clock.start();
         // sleep

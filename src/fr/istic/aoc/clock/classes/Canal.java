@@ -18,7 +18,9 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     private final ScheduledExecutorService scheduler;
 
     public Canal (ObserverDeCapteur observerDeCapteur, Capteur capteur){
+        // this.observerDeCapteur = observerDeCapteur;
         this.observerDeCapteur = observerDeCapteur;
+        this.observerDeCapteur.setCanal(this);
         this.capteur = capteur;
         this.scheduler = Executors.newScheduledThreadPool(10);
     }
