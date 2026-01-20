@@ -12,11 +12,13 @@ public interface ObserverDeCapteurAsync {
      * 
      * @return un Future contenant l'Update résultant
      */
-    public Future<Integer> update(CapteurAsync capteur);
+    public Future<Void> update(CapteurAsync capteur);
 
     /**
      * 
      * @return ObserverDeCapteur
      */
-    ObserverDeCapteur getObserverDeCapteur();
+    public ObserverDeCapteur getObserverDeCapteur();
+
+    public void shutdown();
 }

@@ -6,11 +6,11 @@ import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
 public class Afficheur implements ObserverDeCapteur {
- 
+
     private CapteurAsync capteur;
 
-    public Afficheur(CapteurAsync capteur){
-        this.capteur = capteur;
+    public Afficheur() {
+        //
     }
 
     /**
@@ -31,5 +31,11 @@ public class Afficheur implements ObserverDeCapteur {
 
     public CapteurAsync getCapteurAsync() {
         return this.capteur;
+    }
+
+    // Zone de rupture
+    @Override
+    public void setCanal(CapteurAsync canal) {
+        this.capteur = canal;
     }
 }

@@ -18,17 +18,18 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     private final ScheduledExecutorService scheduler;
 
     public Canal (ObserverDeCapteur observerDeCapteur, Capteur capteur){
+        // this.observerDeCapteur = observerDeCapteur;
         this.observerDeCapteur = observerDeCapteur;
+        this.observerDeCapteur.setCanal(this);
         this.capteur = capteur;
         this.scheduler = Executors.newScheduledThreadPool(10);
     }
     
     @Override
-    public Future<Integer> update(CapteurAsync capteur){
-        Callable<Integer> update = new Update(observerDeCapteur, capteur);
+    public Future<Void> update(CapteurAsync capteur){
+        Callable<Void> update = new Update(observerDeCapteur, capteur);
         int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
-        Future<Integer> future = scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
-        return future;
+        return scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
     }
 
     @Override
@@ -43,7 +44,15 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
         return this.observerDeCapteur;
     }
 
-    public Capteur getCapteur(){
-        return this.capteur;
+    public void shutdown() {
+        scheduler.shutdown();
+        try {
+            if (!scheduler.awaitTermination(10, TimeUnit.SECONDS)) {
+                scheduler.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            scheduler.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
     }
 }

@@ -7,7 +7,9 @@ public interface ObserverDeCapteur {
      * 
      * @param capteur le capteur qui notifie la mise à jour
      */
-    void update(CapteurAsync capteur);
+    public void update(CapteurAsync capteur);
 
-    CapteurAsync getCapteurAsync();
+    public CapteurAsync getCapteurAsync();
+    
+    public void setCanal(CapteurAsync canal);
 }

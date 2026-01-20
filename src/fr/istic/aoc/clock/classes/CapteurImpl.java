@@ -1,5 +1,6 @@
 package fr.istic.aoc.clock.classes;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -19,15 +20,25 @@ public class CapteurImpl implements Capteur {
      * 
      * @param algo
      */
-    public CapteurImpl(AlgoDiffusion algo, Set<ObserverDeCapteurAsync> observersDeCapteurs) {
+    public CapteurImpl(AlgoDiffusion algo) {
         this.algo = algo;
         this.lock = new ReentrantLock();
-        this.observersDeCapteurs = observersDeCapteurs;
+        this.observersDeCapteurs = new HashSet<>();
         this.v = 0 ;
     }
 
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs(){
-        return this.observersDeCapteurs;
+        return new HashSet<>(this.observersDeCapteurs);
+    }
+
+    /**
+     * Récupère la valeur actuelle du capteur sans side-effect.
+     * 
+     * @return la valeur actuelle
+     */
+    @Override
+    public Integer getValue() {
+        return this.v;
     }
 
     /**
@@ -52,12 +63,14 @@ public class CapteurImpl implements Capteur {
     
     /**
      * Récupère la valeur actuelle lue par le capteur.
+     * Délègue à la stratégie le choix de la valeur à retourner.
      * 
-     * @return la valeur actuelle lue par le capteur-
+     * @param afficheur l'observateur qui lit la valeur
+     * @return la valeur déterminée par la stratégie
      */
     public Integer getValue(ObserverDeCapteurAsync afficheur) {
         this.algo.valueRead(afficheur);
-        return this.v;
+        return this.algo.getValue();
     }
     
     /**
