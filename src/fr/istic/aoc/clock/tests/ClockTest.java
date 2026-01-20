@@ -21,7 +21,6 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 /**
  * ClockTest class
- * Test class for the Clock system
  */
 public class ClockTest {
     private Set<ObserverDeCapteur> observers;
@@ -39,9 +38,9 @@ public class ClockTest {
         for (int i = 0; i < 4; i++) {
             ObserverDeCapteur a = new Afficheur();
             ObserverDeCapteurAsync c = new Canal(a, capteur);
+            canaux.add(c);
             capteur.attach(c);
             observers.add(a);
-            canaux.add(c);
         }
 
         algo.configure(capteur);
