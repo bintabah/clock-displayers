@@ -5,9 +5,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 import fr.istic.aoc.clock.classes.Afficheur;
 import fr.istic.aoc.clock.classes.Canal;
@@ -46,10 +45,17 @@ public class ClockTest {
         algo.configure(capteur);
 
         clock.start();
-        // sleep
-        clock.stop();
-        // sleep
-        // recuperer les valeurs de capteur et afficheur
+        
+        try {
+            TimeUnit.SECONDS.sleep(10);
+            clock.stop();
+            TimeUnit.SECONDS.sleep(5);
+            
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            fail("Test interrompu: " + e.getMessage());
+        }  Thread.currentThread().interrupt();
+        
     }
 
     @Test
