@@ -43,4 +43,5 @@ public interface Capteur {
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs();
     public void lock();
     public void unlock();
+    public Set<Integer> getValueSpread();
 }

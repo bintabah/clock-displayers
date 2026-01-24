@@ -87,6 +87,7 @@ public class CapteurImpl implements Capteur {
         this.algo.execute();
     }
 
+    @Override
     public Set<Integer> getValueSpread() {
         return new HashSet<>(records);
     }

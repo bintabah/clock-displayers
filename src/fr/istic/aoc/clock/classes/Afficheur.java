@@ -39,6 +39,7 @@ public class Afficheur implements ObserverDeCapteur {
         return this.capteur;
     }
 
+    @Override
     public Set<Integer> getValuesRead() {
         return new HashSet<>(valuesRead);
     }
