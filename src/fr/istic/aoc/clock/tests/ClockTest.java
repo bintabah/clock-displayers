@@ -43,19 +43,16 @@ public class ClockTest {
         }
 
         algo.configure(capteur);
-
         clock.start();
         
         try {
-            TimeUnit.SECONDS.sleep(10);
+            TimeUnit.SECONDS.sleep(15);
             clock.stop();
             TimeUnit.SECONDS.sleep(5);
-            
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             fail("Test interrompu: " + e.getMessage());
         }  Thread.currentThread().interrupt();
-        
     }
 
     @Test
@@ -63,5 +60,11 @@ public class ClockTest {
     void getSelection() {
         assertEquals(observers.size(), 4, "Observers must contains 4 Afficheur");
         assertEquals(canaux.size(), 4, "Canaux must contains 4 Canal");
+    }
+
+    @Test
+    @DisplayName("Initialisation")
+    void compareListAtomique() {
+        assertEquals()
     }
 }
