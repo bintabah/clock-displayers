@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 import fr.istic.aoc.clock.classes.Afficheur;
 import fr.istic.aoc.clock.classes.Canal;
@@ -69,5 +70,36 @@ public class ClockTest {
         assertTrue(capteur.getValueSpread().isEmpty(), "Aucune valeur ne doit avoir été diffusée à l'initialisation");
         
         assertDoesNotThrow(() -> algo.getValue(), "L'algorithme doit être configuré");
+    }
+
+    @Test
+    @DisplayName("Test for diffusion atomique")
+    void testDiffusionAtomique() throws InterruptedException {
+        clock.start();
+        TimeUnit.SECONDS.sleep(10);
+        clock.stop();
+        TimeUnit.SECONDS.sleep(2);
+
+        Set<Integer> valeursDiffusees = capteur.getValueSpread();
+        assertFalse(valeursDiffusees.isEmpty(), "Le capteur doit avoir diffusé des valeurs");
+
+        int counter = 1;
+
+        for (ObserverDeCapteur observer : observers) {
+            Afficheur afficheur = (Afficheur) observer;
+            Set<Integer> valeursLues = afficheur.getValuesRead();
+            
+            assertFalse(valeursLues.isEmpty(), "L'afficheur " + counter + " doit avoir lu des valeurs");
+            assertEquals(valeursDiffusees, valeursLues,
+                "Avec la diffusion atomique, l'afficheur " + counter + "doit lire toutes les valeurs diffusées");
+            counter++;
+        }
+
+        int nombreValeursAttendu = valeursDiffusees.size();
+        for (ObserverDeCapteur observer : observers) {
+            Afficheur afficheur = (Afficheur) observer;
+            assertEquals(nombreValeursAttendu, afficheur.getValuesRead().size(),
+                "Tous les afficheurs doivent avoir lu le même nombre de valeurs");
+        }
     }
 }
