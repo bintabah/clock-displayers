@@ -15,7 +15,6 @@ public class CapteurImpl implements Capteur {
     private AlgoDiffusion algo;
     private Set<ObserverDeCapteurAsync> observersDeCapteurs;
     private final Lock lock;
-
     /**
      * Constructeur d'un capteur
      * 
