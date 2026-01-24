@@ -16,6 +16,8 @@ public class CapteurImpl implements Capteur {
     private Set<ObserverDeCapteurAsync> observersDeCapteurs;
     private final Lock lock;
 
+    private Set<Integer> records;
+
     /**
      * Constructeur d'un capteur
      * 
@@ -26,6 +28,8 @@ public class CapteurImpl implements Capteur {
         this.lock = new ReentrantLock();
         this.observersDeCapteurs = new HashSet<>();
         this.v = 0 ;
+
+        this.records = new HashSet<>();
     }
 
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs(){
@@ -79,8 +83,13 @@ public class CapteurImpl implements Capteur {
      */
     public void tick() {
         v++;
-        Logger.getGlobal().info("");
+        Logger.getGlobal().info("C: " + v);
+        this.records.add(v); //adding the value to the list to compare
         this.algo.execute();
+    }
+
+    public Set<Integer> getValueSpread() {
+        return new HashSet<>(records);
     }
 
     @Override

@@ -24,7 +24,7 @@ public class Clock {
             tickTask = scheduler.scheduleAtFixedRate(
                 () -> capteur.tick(),
                 0,           
-                1000,        // période (1 seconde)
+                1700,        // période (1 seconde)
                 TimeUnit.MILLISECONDS
             );
         }
