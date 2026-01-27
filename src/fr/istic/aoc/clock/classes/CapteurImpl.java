@@ -2,7 +2,6 @@ package fr.istic.aoc.clock.classes;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.logging.Logger;
 
@@ -14,7 +13,7 @@ public class CapteurImpl implements Capteur {
     private Integer v;
     private AlgoDiffusion algo;
     private Set<ObserverDeCapteurAsync> observersDeCapteurs;
-    private final Lock lock;
+    private final ReentrantLock lock;
     private Set<Integer> records;
 
     /**
@@ -81,6 +80,7 @@ public class CapteurImpl implements Capteur {
      * Effectue un tick du capteur.
      */
     public void tick() {
+        while (this.lock.isLocked()){}
         v++;
         Logger.getGlobal().info("C: " + v);
         this.records.add(v); //adding the value to the list to compare
