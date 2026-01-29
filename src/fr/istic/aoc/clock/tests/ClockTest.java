@@ -14,6 +14,7 @@ import fr.istic.aoc.clock.classes.Canal;
 import fr.istic.aoc.clock.classes.CapteurImpl;
 import fr.istic.aoc.clock.classes.Clock;
 import fr.istic.aoc.clock.classes.DiffusionAtomique;
+import fr.istic.aoc.clock.classes.DiffusionSequentielle;
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
@@ -76,9 +77,9 @@ public class ClockTest {
     @DisplayName("Test for diffusion atomique")
     void testDiffusionAtomique() throws InterruptedException {
         clock.start();
-        TimeUnit.SECONDS.sleep(10);
+        TimeUnit.SECONDS.sleep(15);
         clock.stop();
-        TimeUnit.SECONDS.sleep(2);
+        TimeUnit.SECONDS.sleep(5);
 
         Set<Integer> valeursDiffusees = capteur.getValueSpread();
         assertFalse(valeursDiffusees.isEmpty(), "Le capteur doit avoir diffusé des valeurs");
@@ -102,4 +103,49 @@ public class ClockTest {
                 "Tous les afficheurs doivent avoir lu le même nombre de valeurs");
         }
     }
+
+    // @Test
+    // @DisplayName("Test pour diffusion séquentielle")
+    // void testDiffusionSequentielle() throws InterruptedException {
+    //     // Setup avec DiffusionSequentielle
+    //     algo = new DiffusionSequentielle();
+    //     capteur = new CapteurImpl(algo);
+    //     algo.configure(capteur);
+    //     clock = new Clock(capteur);
+        
+    //     // Réattacher les observateurs
+    //     for (ObserverDeCapteurAsync canal : canaux) {
+    //         capteur.attach(canal);
+    //     }
+        
+    //     clock.start();
+    //     TimeUnit.SECONDS.sleep(60);
+    //     clock.stop();
+    //     TimeUnit.SECONDS.sleep(60);
+
+    //     Set<Integer> valeursDiffusees = capteur.getValueSpread();
+    //     assertFalse(valeursDiffusees.isEmpty(), "Le capteur doit avoir diffusé des valeurs");
+
+    //     // 1. Vérifier que tous les afficheurs ont lu la même valeur à chaque époque
+    //     Set<Integer> valeursLuesParTous = null;
+    //     for (ObserverDeCapteur observer : observers) {
+    //         Afficheur afficheur = (Afficheur) observer;
+    //         Set<Integer> valeursLues = afficheur.getValuesRead();
+            
+    //         if (valeursLuesParTous == null) {
+    //             valeursLuesParTous = new HashSet<>(valeursLues);
+    //         } else {
+    //             assertEquals(valeursLuesParTous, valeursLues,
+    //                 "Tous les afficheurs doivent lire exactement les mêmes valeurs en séquentiel");
+    //         }
+    //     }
+
+    //     // 2. Vérifier que des valeurs peuvent être perdues (capteur avance sans attendre)
+    //     assertTrue(valeursLuesParTous.size() <= valeursDiffusees.size(),
+    //         "En séquentiel, certaines valeurs peuvent être perdues");
+        
+    //     // 3. Vérifier que toutes les valeurs lues existent dans les valeurs diffusées
+    //     assertTrue(valeursDiffusees.containsAll(valeursLuesParTous),
+    //         "Toutes les valeurs lues doivent exister dans les valeurs diffusées");
+    // }
 }

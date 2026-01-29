@@ -80,11 +80,16 @@ public class CapteurImpl implements Capteur {
      * Effectue un tick du capteur.
      */
     public void tick() {
-        while (this.lock.isLocked()){}
-        v++;
-        Logger.getGlobal().info("C: " + v);
-        this.records.add(v); //adding the value to the list to compare
-        this.algo.execute();
+        if (this.lock.isLocked() && !this.algo.isReading()) {
+            this.unlock();
+            }
+        if (!this.lock.isLocked()) {
+            v++;
+            Logger.getGlobal().info("C: " + v);
+            this.records.add(v);
+            this.algo.execute(); 
+        }
+
     }
 
     @Override
