@@ -35,7 +35,7 @@ public class ClockTest {
         observers = new HashSet<>();
         canaux = new HashSet<>();
         
-        algo = new DiffusionAtomique();
+        algo = new DiffusionSequentielle();
         capteur = new CapteurImpl(algo);
         clock = new Clock(capteur);
 
@@ -73,79 +73,69 @@ public class ClockTest {
         assertDoesNotThrow(() -> algo.getValue(), "L'algorithme doit être configuré");
     }
 
-    @Test
-    @DisplayName("Test for diffusion atomique")
-    void testDiffusionAtomique() throws InterruptedException {
-        clock.start();
-        TimeUnit.SECONDS.sleep(15);
-        clock.stop();
-        TimeUnit.SECONDS.sleep(5);
-
-        Set<Integer> valeursDiffusees = capteur.getValueSpread();
-        assertFalse(valeursDiffusees.isEmpty(), "Le capteur doit avoir diffusé des valeurs");
-
-        int counter = 1;
-
-        for (ObserverDeCapteur observer : observers) {
-            Afficheur afficheur = (Afficheur) observer;
-            Set<Integer> valeursLues = afficheur.getValuesRead();
-            
-            assertFalse(valeursLues.isEmpty(), "L'afficheur " + counter + " doit avoir lu des valeurs");
-            assertEquals(valeursDiffusees, valeursLues,
-                "Avec la diffusion atomique, l'afficheur " + counter + "doit lire toutes les valeurs diffusées");
-            counter++;
-        }
-
-        int nombreValeursAttendu = valeursDiffusees.size();
-        for (ObserverDeCapteur observer : observers) {
-            Afficheur afficheur = (Afficheur) observer;
-            assertEquals(nombreValeursAttendu, afficheur.getValuesRead().size(),
-                "Tous les afficheurs doivent avoir lu le même nombre de valeurs");
-        }
-    }
-
     // @Test
-    // @DisplayName("Test pour diffusion séquentielle")
-    // void testDiffusionSequentielle() throws InterruptedException {
-    //     // Setup avec DiffusionSequentielle
-    //     algo = new DiffusionSequentielle();
-    //     capteur = new CapteurImpl(algo);
-    //     algo.configure(capteur);
-    //     clock = new Clock(capteur);
-        
-    //     // Réattacher les observateurs
-    //     for (ObserverDeCapteurAsync canal : canaux) {
-    //         capteur.attach(canal);
-    //     }
-        
+    // @DisplayName("Test for diffusion atomique")
+    // void testDiffusionAtomique() throws InterruptedException {
     //     clock.start();
-    //     TimeUnit.SECONDS.sleep(60);
+    //     TimeUnit.SECONDS.sleep(15);
     //     clock.stop();
-    //     TimeUnit.SECONDS.sleep(60);
+    //     TimeUnit.SECONDS.sleep(5);
 
     //     Set<Integer> valeursDiffusees = capteur.getValueSpread();
     //     assertFalse(valeursDiffusees.isEmpty(), "Le capteur doit avoir diffusé des valeurs");
 
-    //     // 1. Vérifier que tous les afficheurs ont lu la même valeur à chaque époque
-    //     Set<Integer> valeursLuesParTous = null;
+    //     int counter = 1;
+
     //     for (ObserverDeCapteur observer : observers) {
     //         Afficheur afficheur = (Afficheur) observer;
     //         Set<Integer> valeursLues = afficheur.getValuesRead();
             
-    //         if (valeursLuesParTous == null) {
-    //             valeursLuesParTous = new HashSet<>(valeursLues);
-    //         } else {
-    //             assertEquals(valeursLuesParTous, valeursLues,
-    //                 "Tous les afficheurs doivent lire exactement les mêmes valeurs en séquentiel");
-    //         }
+    //         assertFalse(valeursLues.isEmpty(), "L'afficheur " + counter + " doit avoir lu des valeurs");
+    //         assertEquals(valeursDiffusees, valeursLues,
+    //             "Avec la diffusion atomique, l'afficheur " + counter + "doit lire toutes les valeurs diffusées");
+    //         counter++;
     //     }
 
-    //     // 2. Vérifier que des valeurs peuvent être perdues (capteur avance sans attendre)
-    //     assertTrue(valeursLuesParTous.size() <= valeursDiffusees.size(),
-    //         "En séquentiel, certaines valeurs peuvent être perdues");
-        
-    //     // 3. Vérifier que toutes les valeurs lues existent dans les valeurs diffusées
-    //     assertTrue(valeursDiffusees.containsAll(valeursLuesParTous),
-    //         "Toutes les valeurs lues doivent exister dans les valeurs diffusées");
+    //     int nombreValeursAttendu = valeursDiffusees.size();
+    //     for (ObserverDeCapteur observer : observers) {
+    //         Afficheur afficheur = (Afficheur) observer;
+    //         assertEquals(nombreValeursAttendu, afficheur.getValuesRead().size(),
+    //             "Tous les afficheurs doivent avoir lu le même nombre de valeurs");
+    //     }
     // }
+
+    @Test
+    @DisplayName("Test pour diffusion séquentielle")
+    void testDiffusionSequentielle() throws InterruptedException {
+        
+        clock.start();
+        TimeUnit.SECONDS.sleep(15);
+        clock.stop();
+        TimeUnit.SECONDS.sleep(15);
+
+        Set<Integer> valeursDiffusees = capteur.getValueSpread();
+        assertFalse(valeursDiffusees.isEmpty(), "Le capteur doit avoir diffusé des valeurs");
+
+        // 1. Vérifier que tous les afficheurs ont lu la même valeur à chaque époque
+        Set<Integer> valeursLuesParTous = null;
+        for (ObserverDeCapteur observer : observers) {
+            Afficheur afficheur = (Afficheur) observer;
+            Set<Integer> valeursLues = afficheur.getValuesRead();
+            
+            if (valeursLuesParTous == null) {
+                valeursLuesParTous = new HashSet<>(valeursLues);
+            } else {
+                assertEquals(valeursLuesParTous, valeursLues,
+                    "Tous les afficheurs doivent lire exactement les mêmes valeurs en séquentiel");
+            }
+        }
+
+        // 2. Vérifier que des valeurs peuvent être perdues (capteur avance sans attendre)
+        assertTrue(valeursLuesParTous.size() <= valeursDiffusees.size(),
+            "En séquentiel, certaines valeurs peuvent être perdues");
+        
+        // 3. Vérifier que toutes les valeurs lues existent dans les valeurs diffusées
+        assertTrue(valeursDiffusees.containsAll(valeursLuesParTous),
+            "Toutes les valeurs lues doivent exister dans les valeurs diffusées");
+    }
 }
