@@ -4,23 +4,20 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class DiffusionParEpoque implements AlgoDiffusion {
-
     private Capteur capteur;
-    private int currentEpoch = 0;
-
+    private int currentEpoch;
     private final Map<Integer, Integer> epochToValue;
     private final Map<ObserverDeCapteurAsync, Integer> lastEpochRead;
     private final ThreadLocal<ObserverDeCapteurAsync> currentReader;
-
     private final Lock lock;
 
     public DiffusionParEpoque() {
+        this.currentEpoch = 0;
         this.lock = new ReentrantLock();
         this.epochToValue = new ConcurrentHashMap<>();
         this.lastEpochRead = new ConcurrentHashMap<>();
@@ -37,12 +34,10 @@ public class DiffusionParEpoque implements AlgoDiffusion {
         if (this.capteur == null) {
             throw new IllegalStateException("DiffusionParEpoque not configured");
         }
-
         lock.lock();
         try {
             this.currentEpoch++;
             this.epochToValue.put(this.currentEpoch, this.capteur.getValue());
-
             for (ObserverDeCapteurAsync afficheur : this.capteur.getObserverDeCapteurs()) {
                 afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
             }
@@ -64,7 +59,6 @@ public class DiffusionParEpoque implements AlgoDiffusion {
         if (this.capteur == null) {
             throw new IllegalStateException("DiffusionParEpoque not configured");
         }
-
         lock.lock();
         try {
             ObserverDeCapteurAsync reader = currentReader.get();

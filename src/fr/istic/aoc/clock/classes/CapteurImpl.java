@@ -11,7 +11,7 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class CapteurImpl implements Capteur {
     private Integer v;
-    private AlgoDiffusion algo;
+    private AlgoDiffusion strategie;
     private Set<ObserverDeCapteurAsync> observersDeCapteurs;
     private final ReentrantLock lock;
     private Set<Integer> records;
@@ -19,18 +19,21 @@ public class CapteurImpl implements Capteur {
     /**
      * Constructeur d'un capteur
      * 
-     * @param algo
+     * @param strategie
      */
-    public CapteurImpl(AlgoDiffusion algo) {
-        this.algo = algo;
+    public CapteurImpl(AlgoDiffusion strategie) {
+        this.strategie = strategie;
         this.lock = new ReentrantLock();
         this.observersDeCapteurs = new HashSet<>();
-        this.v = 0 ;
+        this.v = 0;
 
         this.records = new HashSet<>();
     }
 
-    public Set<ObserverDeCapteurAsync> getObserverDeCapteurs(){
+    /**
+     * Retourne la liste des observateurs.
+     */
+    public Set<ObserverDeCapteurAsync> getObserverDeCapteurs() {
         return new HashSet<>(this.observersDeCapteurs);
     }
 
@@ -45,7 +48,7 @@ public class CapteurImpl implements Capteur {
     }
 
     /**
-     * Attache un observateur au capteur. 
+     * Attache un observateur au capteur.
      * 
      * @param observerDeCapteur l'observateur à attacher
      */
@@ -53,9 +56,9 @@ public class CapteurImpl implements Capteur {
     public void attach(ObserverDeCapteurAsync observerDeCapteur) {
         this.observersDeCapteurs.add(observerDeCapteur);
     }
-    
+
     /**
-     * Détache un observateur du capteur.   
+     * Détache un observateur du capteur.
      * 
      * @param observerDeCapteur l'observateur à détacher
      */
@@ -63,7 +66,7 @@ public class CapteurImpl implements Capteur {
     public void detach(ObserverDeCapteurAsync observerDeCapteur) {
         this.observersDeCapteurs.remove(observerDeCapteur);
     }
-    
+
     /**
      * Récupère la valeur actuelle lue par le capteur.
      * Délègue à la stratégie le choix de la valeur à retourner.
@@ -72,38 +75,46 @@ public class CapteurImpl implements Capteur {
      * @return la valeur déterminée par la stratégie
      */
     public Integer getValue(ObserverDeCapteurAsync afficheur) {
-        this.algo.valueRead(afficheur);
-        return this.algo.getValue();
+        this.strategie.valueRead(afficheur);
+        return this.strategie.getValue();
     }
-    
+
     /**
-     * Effectue un tick du capteur.
+     * Incrémente la valeur du capteur et notifie la stratégie.
      */
     public void tick() {
-        if (this.lock.isLocked() && !this.algo.isReading()) {
+        if (this.lock.isLocked() && !this.strategie.isReading()) {
             this.unlock();
-            }
+        }
         if (!this.lock.isLocked()) {
             v++;
             Logger.getGlobal().info("C: " + v);
             this.records.add(v);
-            this.algo.execute(); 
+            this.strategie.execute();
         }
-
     }
 
     @Override
+    /**
+     * Retourne l'ensemble des valeurs diffusées par le capteur.
+     */
     public Set<Integer> getValueSpread() {
         return new HashSet<>(records);
     }
 
     @Override
-    public void lock(){
+    /**
+     * Verrouille le capteur.
+     */
+    public void lock() {
         this.lock.lock();
     }
 
     @Override
-    public void unlock(){
+    /**
+     * Déverrouille le capteur.
+     */
+    public void unlock() {
         this.lock.unlock();
     }
 }

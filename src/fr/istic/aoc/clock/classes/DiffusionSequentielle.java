@@ -15,15 +15,25 @@ public class DiffusionSequentielle implements AlgoDiffusion {
     private Integer valueCopy;
     private final Lock lock;
 
+    /**
+     * Constructeur par défaut.
+     */
     public DiffusionSequentielle() {
         this.lock = new ReentrantLock();
     }
-    
+
+    /**
+     * Configure la stratégie en passant le capteur associé.
+     * @param capteur le capteur à utiliser
+     */
     @Override
     public void configure(Capteur capteur) {
         this.capteur = capteur;
     }
 
+    /**
+     * Diffuse la valeur à tous les observateurs.
+     */
     @Override
     public void execute() {
         if (this.capteur == null) {
@@ -34,8 +44,7 @@ public class DiffusionSequentielle implements AlgoDiffusion {
             if (this.afficheurs == null || this.afficheurs.isEmpty()) {
                 this.valueCopy = this.capteur.getValue();
                 this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
-
-                for (ObserverDeCapteurAsync afficheur: afficheurs) {
+                for (ObserverDeCapteurAsync afficheur : afficheurs) {
                     afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
                 }
             }
@@ -44,6 +53,10 @@ public class DiffusionSequentielle implements AlgoDiffusion {
         }
     }
 
+    /**
+     * Notifie qu'un afficheur a lu la valeur.
+     * @param afficheur observateur ayant lu
+     */
     @Override
     public void valueRead(ObserverDeCapteurAsync afficheur) {
         lock.lock();
@@ -56,6 +69,10 @@ public class DiffusionSequentielle implements AlgoDiffusion {
         }
     }
 
+    /**
+     * Retourne une copie de la valeur diffusée par le capteur.
+     * @return valeur copiée
+     */
     @Override
     public Integer getValue() {
         lock.lock();
@@ -65,8 +82,13 @@ public class DiffusionSequentielle implements AlgoDiffusion {
             lock.unlock();
         }
     }
+
+    /**
+     * Indique si une lecture est en cours.
+     * @return toujours faux (pour cette stratégie)
+     */
     @Override
     public boolean isReading() {
-        return false; 
+        return false;
     }
 }

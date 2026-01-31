@@ -5,7 +5,6 @@ import java.util.Set;
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
-
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -13,19 +12,28 @@ public class DiffusionAtomique implements AlgoDiffusion {
     private Capteur capteur;
     private Set<ObserverDeCapteurAsync> afficheurs;
     private final Lock lock;
-
     private boolean isreading;
 
+    /**
+     * Constructeur par défaut.
+     */
     public DiffusionAtomique() {
         this.lock = new ReentrantLock();
         this.isreading = false;
     }
-    
+
+    /**
+     * Configure la stratégie en passant le capteur associé.
+     * @param capteur le capteur à utiliser
+     */
     @Override
     public void configure(Capteur capteur) {
         this.capteur = capteur;
     }
 
+    /**
+     * Diffuse la valeur à tous les observateurs.
+     */
     @Override
     public void execute() {
         if (this.capteur == null) {
@@ -34,11 +42,15 @@ public class DiffusionAtomique implements AlgoDiffusion {
         this.capteur.lock();
         this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
         this.isreading = true;
-        for (ObserverDeCapteurAsync afficheur: afficheurs) {
+        for (ObserverDeCapteurAsync afficheur : afficheurs) {
             afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
         }
     }
 
+    /**
+     * Notifie qu'un afficheur a lu la valeur.
+     * @param afficheur observateur ayant lu
+     */
     @Override
     public void valueRead(ObserverDeCapteurAsync afficheur) {
         if (this.capteur == null) {
@@ -48,7 +60,7 @@ public class DiffusionAtomique implements AlgoDiffusion {
         try {
             if (this.afficheurs != null) {
                 this.afficheurs.remove(afficheur);
-                if(this.afficheurs.isEmpty()){
+                if (this.afficheurs.isEmpty()) {
                     this.isreading = false;
                 }
             }
@@ -57,6 +69,10 @@ public class DiffusionAtomique implements AlgoDiffusion {
         }
     }
 
+    /**
+     * Retourne la valeur courante du capteur.
+     * @return valeur courante
+     */
     @Override
     public Integer getValue() {
         if (this.capteur == null) {
@@ -70,6 +86,10 @@ public class DiffusionAtomique implements AlgoDiffusion {
         }
     }
 
+    /**
+     * Indique si une lecture est en cours.
+     * @return vrai si lecture en cours, faux sinon
+     */
     @Override
     public boolean isReading() {
         lock.lock();
