@@ -39,7 +39,6 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     public Future<Integer> getValue() {
         Callable<Integer> getValue = new GetValue(this.capteur, this);
         int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
-        Logger.getGlobal().info("Latence GV: "+ latence);
         Future<Integer> future = scheduler.schedule(getValue, latence, TimeUnit.MILLISECONDS);
         return future;
     }
