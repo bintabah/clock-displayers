@@ -2,8 +2,8 @@ package fr.istic.aoc.clock.classes;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.logging.Logger;
 
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
@@ -13,7 +13,8 @@ public class CapteurImpl implements Capteur {
     private Integer v;
     private AlgoDiffusion algo;
     private Set<ObserverDeCapteurAsync> observersDeCapteurs;
-    private final Lock lock;
+    private final ReentrantLock lock;
+    private Set<Integer> records;
 
     /**
      * Constructeur d'un capteur
@@ -25,6 +26,8 @@ public class CapteurImpl implements Capteur {
         this.lock = new ReentrantLock();
         this.observersDeCapteurs = new HashSet<>();
         this.v = 0 ;
+
+        this.records = new HashSet<>();
     }
 
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs(){
@@ -77,8 +80,21 @@ public class CapteurImpl implements Capteur {
      * Effectue un tick du capteur.
      */
     public void tick() {
-        v++;
-        this.algo.execute();
+        if (this.lock.isLocked() && !this.algo.isReading()) {
+            this.unlock();
+            }
+        if (!this.lock.isLocked()) {
+            v++;
+            Logger.getGlobal().info("C: " + v);
+            this.records.add(v);
+            this.algo.execute(); 
+        }
+
+    }
+
+    @Override
+    public Set<Integer> getValueSpread() {
+        return new HashSet<>(records);
     }
 
     @Override

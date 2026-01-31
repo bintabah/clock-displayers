@@ -6,6 +6,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Logger;
+
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
@@ -29,6 +31,7 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     public Future<Void> update(CapteurAsync capteur){
         Callable<Void> update = new Update(observerDeCapteur, capteur);
         int latence = ThreadLocalRandom.current().nextInt(1000, 5000);
+        Logger.getGlobal().info("Latence U: "+ latence);
         return scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
     }
 

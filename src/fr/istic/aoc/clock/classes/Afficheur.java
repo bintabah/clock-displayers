@@ -1,5 +1,7 @@
 package fr.istic.aoc.clock.classes;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Logger;
 import fr.istic.aoc.clock.interfaces.CapteurAsync;
@@ -8,9 +10,11 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 public class Afficheur implements ObserverDeCapteur {
 
     private CapteurAsync capteur;
+    private Set<Integer> valuesRead;
+
 
     public Afficheur() {
-        //
+        this.valuesRead = new HashSet<>();
     }
 
     /**
@@ -21,7 +25,9 @@ public class Afficheur implements ObserverDeCapteur {
     @Override
     public void update(CapteurAsync capteur) { 
         try {
-            Logger.getGlobal().info("Afficheur: La nouvelle valeur du capteur est " + capteur.getValue().get());
+            Integer value =capteur.getValue().get();
+            Logger.getGlobal().info("A: " + value);
+            this.valuesRead.add(value);
         } catch (InterruptedException e) {
             e.printStackTrace();
         } catch (ExecutionException e) {
@@ -31,6 +37,11 @@ public class Afficheur implements ObserverDeCapteur {
 
     public CapteurAsync getCapteurAsync() {
         return this.capteur;
+    }
+
+    @Override
+    public Set<Integer> getValuesRead() {
+        return new HashSet<>(valuesRead);
     }
 
     // Zone de rupture

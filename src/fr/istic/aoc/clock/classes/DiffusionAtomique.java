@@ -14,8 +14,11 @@ public class DiffusionAtomique implements AlgoDiffusion {
     private Set<ObserverDeCapteurAsync> afficheurs;
     private final Lock lock;
 
+    private boolean isreading;
+
     public DiffusionAtomique() {
         this.lock = new ReentrantLock();
+        this.isreading = false;
     }
     
     @Override
@@ -30,7 +33,7 @@ public class DiffusionAtomique implements AlgoDiffusion {
         }
         this.capteur.lock();
         this.afficheurs = new HashSet<>(this.capteur.getObserverDeCapteurs());
-        
+        this.isreading = true;
         for (ObserverDeCapteurAsync afficheur: afficheurs) {
             afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
         }
@@ -45,8 +48,8 @@ public class DiffusionAtomique implements AlgoDiffusion {
         try {
             if (this.afficheurs != null) {
                 this.afficheurs.remove(afficheur);
-                if (this.afficheurs.isEmpty()) {
-                    this.capteur.unlock();
+                if(this.afficheurs.isEmpty()){
+                    this.isreading = false;
                 }
             }
         } finally {
@@ -62,6 +65,16 @@ public class DiffusionAtomique implements AlgoDiffusion {
         lock.lock();
         try {
             return this.capteur.getValue();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    @Override
+    public boolean isReading() {
+        lock.lock();
+        try {
+            return this.isreading;
         } finally {
             lock.unlock();
         }

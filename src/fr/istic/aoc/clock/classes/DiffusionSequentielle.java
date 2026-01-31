@@ -65,4 +65,8 @@ public class DiffusionSequentielle implements AlgoDiffusion {
             lock.unlock();
         }
     }
+    @Override
+    public boolean isReading() {
+        return false; 
+    }
 }

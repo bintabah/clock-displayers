@@ -21,4 +21,11 @@ public interface AlgoDiffusion {
      * @return la valeur à lire selon la stratégie
      */
     Integer getValue();
+
+    /**
+     * Vérifie si une lecture est en cours.
+     * 
+     * @return true si une lecture est en cours, false sinon
+     */
+    boolean isReading();
 }
