@@ -11,9 +11,10 @@ public class Afficheur implements ObserverDeCapteur {
 
     private CapteurAsync capteur;
     private Set<Integer> valuesRead;
+    private final int id;
 
-
-    public Afficheur() {
+    public Afficheur(int id) {
+        this.id = id;
         this.valuesRead = new HashSet<>();
     }
 
@@ -25,9 +26,12 @@ public class Afficheur implements ObserverDeCapteur {
     @Override
     public void update(CapteurAsync capteur) { 
         try {
-            Integer value =capteur.getValue().get();
-            Logger.getGlobal().info("A: " + value);
-            this.valuesRead.add(value);
+            Integer value = capteur.getValue().get();
+            // Filtrage des valeurs anciennes (estampillage)
+            if (value != null) {
+                Logger.getGlobal().info("Afficheur " + id + " affiche " + value);
+                this.valuesRead.add(value);
+            }
         } catch (InterruptedException e) {
             e.printStackTrace();
         } catch (ExecutionException e) {
