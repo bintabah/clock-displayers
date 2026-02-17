@@ -4,23 +4,20 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.logging.Logger;
 import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
 public class DiffusionParEpoque implements AlgoDiffusion {
     private Capteur capteur;
-    private int currentEpoch;
-    private final Map<Integer, Integer> epochToValue;
-    private final Map<ObserverDeCapteurAsync, Integer> lastEpochRead;
-    private final ThreadLocal<ObserverDeCapteurAsync> currentReader;
+    private final Map<ObserverDeCapteurAsync, Integer> lastValueRead;
+    private final ThreadLocal<ObserverDeCapteurAsync> currentReader; // to edit
     private final Lock lock;
 
     public DiffusionParEpoque() {
-        this.currentEpoch = 0;
         this.lock = new ReentrantLock();
-        this.epochToValue = new ConcurrentHashMap<>();
-        this.lastEpochRead = new ConcurrentHashMap<>();
+        this.lastValueRead = new ConcurrentHashMap<>();
         this.currentReader = new ThreadLocal<>();
     }
 
@@ -34,15 +31,9 @@ public class DiffusionParEpoque implements AlgoDiffusion {
         if (this.capteur == null) {
             throw new IllegalStateException("DiffusionParEpoque not configured");
         }
-        lock.lock();
-        try {
-            this.currentEpoch++;
-            this.epochToValue.put(this.currentEpoch, this.capteur.getValue());
-            for (ObserverDeCapteurAsync afficheur : this.capteur.getObserverDeCapteurs()) {
-                afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
-            }
-        } finally {
-            lock.unlock();
+        // Notifie tous les observateurs sans blocage
+        for (ObserverDeCapteurAsync afficheur : this.capteur.getObserverDeCapteurs()) {
+            afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
         }
     }
 
@@ -62,19 +53,29 @@ public class DiffusionParEpoque implements AlgoDiffusion {
         lock.lock();
         try {
             ObserverDeCapteurAsync reader = currentReader.get();
+            Integer currentValue = this.capteur.getValue();
 
             if (reader != null) {
-                Integer lastEpoch = lastEpochRead.get(reader);
+                Integer lastValue = lastValueRead.get(reader);
 
-                if (lastEpoch == null || currentEpoch > lastEpoch) {
-                    lastEpochRead.put(reader, currentEpoch);
-                    return epochToValue.get(currentEpoch);
+                if (lastValue == null || currentValue > lastValue) {
+                    // Nouvelle valeur : on accepte
+                    lastValueRead.put(reader, currentValue);
+                    return currentValue;
+                } else if (currentValue.equals(lastValue)) {
+                    // Doublon : notification tardive pour une valeur déjà lue (silencieux)
+                    Logger.getGlobal().info("⚠️ Doublon silencieux: " + currentValue + 
+                        " (dernière lue: " + lastValue + ") - Ignoré sans rejet");
+                    return null;
                 } else {
-                    return epochToValue.get(lastEpoch);
+                    // Valeur ancienne (retour en arrière) : VRAI REJET
+                    Logger.getGlobal().info("❌ REJET: tentative de lire " + currentValue + 
+                        " (dernière lue: " + lastValue + ") - Retour en arrière détecté!");
+                    return null;
                 }
             }
 
-            return epochToValue.get(currentEpoch);
+            return currentValue;
         } finally {
             lock.unlock();
             currentReader.remove();
