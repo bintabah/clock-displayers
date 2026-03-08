@@ -95,7 +95,7 @@ public class DiffusionAtomique implements AlgoDiffusion {
      * @return vrai si lecture en cours, faux sinon
      */
     @Override
-    public boolean isReading() {
+    public boolean isReading() {/// Changement de non ??????
         lock.lock();
         try {
             return this.isreading;

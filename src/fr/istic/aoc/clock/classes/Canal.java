@@ -70,6 +70,18 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     }
 
     /**
+     * Attend que toutes les tâches en cours se terminent.
+     * 
+     * @param timeout durée maximale d'attente
+     * @param unit unité de temps
+     * @return true si terminé avant le timeout, false sinon
+     * @throws InterruptedException si l'attente est interrompue
+     */
+    public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
+        return scheduler.awaitTermination(timeout, unit);
+    }
+
+    /**
      * Arrête proprement le scheduler et libère les ressources.
      */
     public void shutdown() {

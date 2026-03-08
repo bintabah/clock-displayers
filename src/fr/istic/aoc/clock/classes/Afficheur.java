@@ -13,7 +13,7 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 public class Afficheur implements ObserverDeCapteur {
 
     private CapteurAsync capteur;
-    private Set<Integer> valuesRead;
+    private Set<Integer> valuesRead;// blockingQueue ?????????????
     private final int id;
 
     /**
