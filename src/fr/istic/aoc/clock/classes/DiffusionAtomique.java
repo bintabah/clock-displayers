@@ -8,6 +8,10 @@ import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
+/**
+ * Stratégie de diffusion atomique garantissant qu'aucun tick ne s'effectue
+ * tant que tous les observateurs n'ont pas lu la valeur courante.
+ */
 public class DiffusionAtomique implements AlgoDiffusion {
     private Capteur capteur;
     private Set<ObserverDeCapteurAsync> afficheurs;

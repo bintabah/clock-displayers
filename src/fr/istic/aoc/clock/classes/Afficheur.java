@@ -7,27 +7,32 @@ import java.util.logging.Logger;
 import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 
+/**
+ * Afficheur observant les changements d'un capteur asynchrone.
+ */
 public class Afficheur implements ObserverDeCapteur {
 
     private CapteurAsync capteur;
     private Set<Integer> valuesRead;
     private final int id;
 
+    /**
+     * @param id identifiant de l'afficheur
+     */
     public Afficheur(int id) {
         this.id = id;
         this.valuesRead = new HashSet<>();
     }
 
     /**
-     * Méthode appelée lorsque le capteur notifie une mise à jour.
+     * Récupère et affiche la valeur du capteur.
      * 
-     * @param capteur le capteur qui notifie la mise à jour
+     * @param capteur le capteur notifiant la mise à jour
      */
     @Override
     public void update(CapteurAsync capteur) { 
         try {
             Integer value = capteur.getValue().get();
-            // Filtrage des valeurs anciennes (estampillage)
             if (value != null) {
                 Logger.getGlobal().info("Afficheur " + id + " affiche " + value);
                 this.valuesRead.add(value);
@@ -39,16 +44,24 @@ public class Afficheur implements ObserverDeCapteur {
         }
     }
 
+    /**
+     * @return le capteur observé
+     */
     public CapteurAsync getCapteurAsync() {
         return this.capteur;
     }
 
+    /**
+     * @return les valeurs lues par l'afficheur
+     */
     @Override
     public Set<Integer> getValuesRead() {
         return new HashSet<>(valuesRead);
     }
 
-    // Zone de rupture
+    /**
+     * @param canal le capteur à observer
+     */
     @Override
     public void setCanal(CapteurAsync canal) {
         this.capteur = canal;

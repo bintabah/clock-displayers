@@ -13,12 +13,20 @@ import fr.istic.aoc.clock.interfaces.CapteurAsync;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
+/**
+ * Canal de communication asynchrone entre un capteur et un observateur.
+ * Simule une latence réseau pour les opérations de mise à jour et de lecture.
+ */
 public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
     
     private ObserverDeCapteur observerDeCapteur;
     private Capteur capteur;
     private final ScheduledExecutorService scheduler;
 
+    /**
+     * @param observerDeCapteur l'observateur à connecter
+     * @param capteur le capteur source des données
+     */
     public Canal (ObserverDeCapteur observerDeCapteur, Capteur capteur){
         // this.observerDeCapteur = observerDeCapteur;
         this.observerDeCapteur = observerDeCapteur;
@@ -27,6 +35,12 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
         this.scheduler = Executors.newScheduledThreadPool(10);
     }
     
+    /**
+     * Notifie l'observateur avec une latence simulée aléatoire.
+     * 
+     * @param capteur le capteur déclenchant la mise à jour
+     * @return un Future pour suivre l'exécution de la mise à jour
+     */
     @Override
     public Future<Void> update(CapteurAsync capteur){
         Callable<Void> update = new Update(observerDeCapteur, capteur);
@@ -35,6 +49,11 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
         return scheduler.schedule(update, latence, TimeUnit.MILLISECONDS);
     }
 
+    /**
+     * Récupère la valeur du capteur avec une latence simulée aléatoire.
+     * 
+     * @return un Future contenant la valeur lue
+     */
     @Override
     public Future<Integer> getValue() {
         Callable<Integer> getValue = new GetValue(this.capteur, this);
@@ -43,10 +62,16 @@ public class Canal implements ObserverDeCapteurAsync, CapteurAsync {
         return future;
     }
 
+    /**
+     * @return l'observateur connecté à ce canal
+     */
     public ObserverDeCapteur getObserverDeCapteur(){
         return this.observerDeCapteur;
     }
 
+    /**
+     * Arrête proprement le scheduler et libère les ressources.
+     */
     public void shutdown() {
         scheduler.shutdown();
         try {

@@ -31,6 +31,7 @@ public interface Capteur {
     /**
      * Récupère la valeur actuelle lue par le capteur.
      * 
+     * @param afficheur l'observateur demandant la valeur
      * @return la valeur actuelle lue par le capteur
      */
     public Integer getValue(ObserverDeCapteurAsync afficheur);
@@ -40,8 +41,23 @@ public interface Capteur {
      */
     public void tick();
 
+    /**
+     * @return l'ensemble des observateurs attachés au capteur
+     */
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs();
+    
+    /**
+     * Verrouille le capteur.
+     */
     public void lock();
+    
+    /**
+     * Déverrouille le capteur.
+     */
     public void unlock();
+    
+    /**
+     * @return l'ensemble des valeurs diffusées par le capteur
+     */
     public Set<Integer> getValueSpread();
 }

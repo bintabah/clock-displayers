@@ -9,6 +9,10 @@ import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
+/**
+ * Implémentation d'un capteur avec stratégie de diffusion configurable.
+ * Gère les observateurs et diffuse les valeurs selon l'algorithme choisi.
+ */
 public class CapteurImpl implements Capteur {
     private Integer v;
     private AlgoDiffusion strategie;
@@ -19,7 +23,7 @@ public class CapteurImpl implements Capteur {
     /**
      * Constructeur d'un capteur
      * 
-     * @param strategie
+     * @param strategie la stratégie de diffusion à utiliser
      */
     public CapteurImpl(AlgoDiffusion strategie) {
         this.strategie = strategie;
@@ -32,6 +36,7 @@ public class CapteurImpl implements Capteur {
 
     /**
      * Retourne la liste des observateurs.
+     * @return l'ensemble des observateurs attachés au capteur
      */
     public Set<ObserverDeCapteurAsync> getObserverDeCapteurs() {
         return new HashSet<>(this.observersDeCapteurs);

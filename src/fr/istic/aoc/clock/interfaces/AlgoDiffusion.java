@@ -1,9 +1,15 @@
 package fr.istic.aoc.clock.interfaces;
 
+/**
+ * Interface définissant les stratégies de diffusion des valeurs d'un capteur.
+ * Permet d'implémenter différents algorithmes de synchronisation entre le capteur et ses observateurs.
+ */
 public interface AlgoDiffusion {
 
     /**
      * Configure les ressources ou paramètres nécessaires avant l'exécution.
+     * 
+     * @param Capteur le capteur à associer à cette stratégie
      */
     void configure(Capteur Capteur);
 
@@ -12,6 +18,11 @@ public interface AlgoDiffusion {
      */
     void execute();
 
+    /**
+     * Notifie qu'un observateur a lu une valeur.
+     * 
+     * @param afficheur l'observateur ayant effectué la lecture
+     */
     void valueRead(ObserverDeCapteurAsync afficheur);
 
     /**

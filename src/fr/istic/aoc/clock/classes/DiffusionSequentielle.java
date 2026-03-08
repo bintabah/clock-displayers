@@ -9,6 +9,10 @@ import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
+/**
+ * Stratégie de diffusion séquentielle capturant une copie de la valeur
+ * pour permettre au capteur de continuer à évoluer pendant la lecture.
+ */
 public class DiffusionSequentielle implements AlgoDiffusion {
     private Capteur capteur;
     private Set<ObserverDeCapteurAsync> afficheurs;

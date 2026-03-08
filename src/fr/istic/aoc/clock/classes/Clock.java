@@ -7,16 +7,25 @@ import java.util.concurrent.TimeUnit;
 
 import fr.istic.aoc.clock.interfaces.Capteur;
 
+/**
+ * Horloge générant des ticks périodiques pour un capteur.
+ */
 public class Clock {
 
     private Capteur capteur;
     private ScheduledExecutorService scheduler;
     private ScheduledFuture<?> tickTask;
 
+    /**
+     * @param capteur le capteur à déclencher périodiquement
+     */
     public Clock(Capteur capteur){
         this.capteur = capteur;
     }
 
+    /**
+     * Démarre l'horloge avec une période de 1700 ms.
+     */
     public void start() {
         if (scheduler == null || scheduler.isShutdown()) {
             scheduler = Executors.newScheduledThreadPool(1);
@@ -30,6 +39,9 @@ public class Clock {
         }
     }
     
+    /**
+     * Arrête l'horloge et libère les ressources.
+     */
     public void stop() {
         if (tickTask != null) {
             tickTask.cancel(false);  
@@ -40,7 +52,7 @@ public class Clock {
             
             try {
                 if (!scheduler.awaitTermination(5, TimeUnit.SECONDS)) {
-                    scheduler.shutdownNow();  // Arrêt forcé
+                    scheduler.shutdownNow();  
                 }
             } catch (InterruptedException e) {
                 scheduler.shutdownNow();

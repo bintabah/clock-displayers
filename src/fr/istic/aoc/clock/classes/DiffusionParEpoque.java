@@ -9,34 +9,52 @@ import fr.istic.aoc.clock.interfaces.AlgoDiffusion;
 import fr.istic.aoc.clock.interfaces.Capteur;
 import fr.istic.aoc.clock.interfaces.ObserverDeCapteurAsync;
 
+/**
+ * Stratégie de diffusion par époque avec filtrage des valeurs anciennes.
+ * Rejette les valeurs déjà lues et les retours en arrière.
+ */
 public class DiffusionParEpoque implements AlgoDiffusion {
     private Capteur capteur;
     private final Map<ObserverDeCapteurAsync, Integer> lastValueRead;
     private final ThreadLocal<ObserverDeCapteurAsync> currentReader; // to edit
     private final Lock lock;
 
+    /**
+     * Constructeur par défaut.
+     */
     public DiffusionParEpoque() {
         this.lock = new ReentrantLock();
         this.lastValueRead = new ConcurrentHashMap<>();
         this.currentReader = new ThreadLocal<>();
     }
 
+    /**
+     * @param capteur le capteur à utiliser
+     */
     @Override
     public void configure(Capteur capteur) {
         this.capteur = capteur;
     }
 
+    /**
+     * Notifie tous les observateurs sans blocage du capteur.
+     */
     @Override
     public void execute() {
         if (this.capteur == null) {
             throw new IllegalStateException("DiffusionParEpoque not configured");
         }
-        // Notifie tous les observateurs sans blocage
+        
         for (ObserverDeCapteurAsync afficheur : this.capteur.getObserverDeCapteurs()) {
             afficheur.update(afficheur.getObserverDeCapteur().getCapteurAsync());
         }
     }
 
+    /**
+     * Enregistre le lecteur courant.
+     * 
+     * @param afficheur l'observateur lisant la valeur
+     */
     @Override
     public void valueRead(ObserverDeCapteurAsync afficheur) {
         if (this.capteur == null) {
@@ -45,6 +63,11 @@ public class DiffusionParEpoque implements AlgoDiffusion {
         currentReader.set(afficheur);
     }
 
+    /**
+     * Retourne la valeur en filtrant les doublons et les retours en arrière.
+     * 
+     * @return la valeur actuelle ou null si rejetée
+     */
     @Override
     public Integer getValue() {
         if (this.capteur == null) {
@@ -82,6 +105,9 @@ public class DiffusionParEpoque implements AlgoDiffusion {
         }
     }
 
+    /**
+     * @return toujours faux pour cette stratégie
+     */
     @Override
     public boolean isReading() {
         return false;
